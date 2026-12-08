@@ -8,5 +8,5 @@ exports.apply = function(source) {
     if (source.split(before).length !== 2) throw new Error('Automation patch marker mismatch');
     source = source.replace(before, () => after);
   }
-  return source;
+  return source + '\n' + require('fs').readFileSync(require('path').join(__dirname, 'cart-review-bridge.js'), 'utf8');
 };
