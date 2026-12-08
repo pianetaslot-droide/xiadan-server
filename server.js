@@ -209,7 +209,7 @@ app.post('/api/script', rateLimit, async (req, res) => {
         const now = Date.now();
         if (!scriptCache.content || now - scriptCache.fetchedAt > CACHE_TTL) {
             const encrypted = await fetchEncryptedScript();
-            scriptCache.content = decryptScript(encrypted);
+            scriptCache.content = require('./script-patches').apply(decryptScript(encrypted));
             scriptCache.fetchedAt = now;
         }
         res.json({ valid: true, script: scriptCache.content });
